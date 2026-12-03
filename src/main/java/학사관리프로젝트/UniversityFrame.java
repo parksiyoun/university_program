@@ -2,7 +2,9 @@ package 학사관리프로젝트;
 
 import java.awt.Container;
 import java.awt.Window;
+import java.net.URL;
 import java.sql.SQLException;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -17,13 +19,14 @@ public class UniversityFrame extends JFrame {
     }
 
     protected UniversityFrame() {
-        super();
-        setResizable(false);
+        this("");
     }
 
     protected UniversityFrame(String title) {
         super(title);
         setResizable(false);
+        URL icon = UniversityFrame.class.getResource("/app-icon.png");
+        if (icon != null) setIconImage(new ImageIcon(icon).getImage());
     }
 
     static void setEmbeddingHost(UniversityMenu host) {
